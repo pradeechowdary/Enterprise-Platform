@@ -1,0 +1,5 @@
+CREATE DATABASE authdb;
+CREATE DATABASE userdb;
+CREATE DATABASE orderdb;
+CREATE DATABASE telemetrydb;
+CREATE DATABASE voicedb;

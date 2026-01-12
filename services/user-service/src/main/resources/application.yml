@@ -1,0 +1,29 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/userdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  mvc:
+    pathmatch:
+      matching-strategy: ant-path-matcher
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Use the same secret as the auth service to validate signatures
+          secret: bXktc3VwZXItc2VjcmV0LWVudGVycHJpc2UtYXV0aC1rZXk=
+
+logging:
+  level:
+    org.springframework.security: INFO

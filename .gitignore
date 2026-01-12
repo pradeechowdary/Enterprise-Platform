@@ -1,0 +1,15 @@
+# Maven
+target/
+!*/src/main/resources/
+
+# Node
+node_modules/
+frontends/*/dist/
+
+# IDE and tooling
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log

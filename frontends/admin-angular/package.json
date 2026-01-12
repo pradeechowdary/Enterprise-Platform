@@ -1,0 +1,29 @@
+{
+  "name": "admin-angular",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "webpack serve --config webpack.config.js --port 4200",
+    "build": "webpack --config webpack.config.js"
+  },
+  "dependencies": {
+    "@angular/core": "^16.2.0",
+    "@angular/common": "^16.2.0",
+    "@angular/platform-browser": "^16.2.0",
+    "@angular/platform-browser-dynamic": "^16.2.0",
+    "@angular/router": "^16.2.0",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.6.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "ts-loader": "^9.4.2",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1",
+    "@babel/core": "^7.23.0",
+    "html-webpack-plugin": "^5.5.3",
+    "@angular/compiler": "^16.2.0",
+    "@angular/compiler-cli": "^16.2.0"
+  }
+}

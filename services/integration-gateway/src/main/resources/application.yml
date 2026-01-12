@@ -1,0 +1,12 @@
+server:
+  port: 8085
+
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant-path-matcher
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret: bXktc3VwZXItc2VjcmV0LWVudGVycHJpc2UtYXV0aC1rZXk=

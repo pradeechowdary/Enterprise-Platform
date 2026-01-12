@@ -1,0 +1,57 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-backend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [auth-service, user-service, order-service, telemetry-service, integration-gateway, voice-service]
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Build and test ${{ matrix.service }}
+        run: |
+          cd services/${{ matrix.service }}
+          mvn -B test
+
+  build-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Install dependencies and build React dashboard
+        run: |
+          cd frontends/dashboard-react
+          npm ci
+          npm run build
+      - name: Install dependencies and build Angular admin app
+        run: |
+          cd frontends/admin-angular
+          npm ci
+          npm run build
+
+  build-cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y build-essential cmake
+      - name: Build config parser
+        run: |
+          cd utilities/config-parser
+          mkdir -p build && cd build
+          cmake ..
+          make

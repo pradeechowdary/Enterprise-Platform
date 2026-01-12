@@ -1,0 +1,29 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/authdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Configure OpenAPI path
+  mvc:
+    pathmatch:
+      matching-strategy: ant-path-matcher
+
+jwt:
+  # Base64 encoded 256‑bit secret key used to sign JWTs.  In production this
+  # value should be stored securely and not committed to source control.
+  secret: bXktc3VwZXItc2VjcmV0LWVudGVycHJpc2UtYXV0aC1rZXk=
+  expiration-ms: 3600000
+
+logging:
+  level:
+    org.springframework.security: INFO
